@@ -1,123 +1,102 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080A0F">
-  <title>BISORA® Digital Studio — We Create Digital Impact</title>
-  <meta name="description" content="BISORA Digital Studio creates modern websites, web applications, digital menus and immersive digital experiences. Start your project with us.">
-  <meta property="og:title" content="BISORA® Digital Studio — We Create Digital Impact">
-  <meta property="og:description" content="Ideas. Design. Digital. Explore selected work and start your next project with BISORA.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="images/bisora-logo.webp">
-  <link rel="icon" type="image/webp" href="images/bisora-logo.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BISORA Digital Studio | Premium Web, 3D and Brand Design</title>
+<meta name="description" content="BISORA is an independent digital creative and development studio: websites, web apps, digital menus, 3D and AR, branding, video and UI/UX. Request a quote today.">
+<meta name="theme-color" content="#080A0F">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BISORA Digital Studio"><meta property="og:title" content="BISORA Digital Studio"><meta property="og:description" content="We design and develop exceptional digital experiences that help ambitious businesses stand out."><meta property="og:image" content="https://YOUR-DOMAIN/images/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="icon" type="image/webp" href="images/bisora-logo.webp"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
 
-  <div class="hud">
-    <a href="#home" class="logo" data-i="0" aria-label="BISORA home"><img src="images/bisora-logo.webp" alt="BISORA Digital Studio logo"><span>BISORA<small>DIGITAL STUDIO</small></span></a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="menu">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="top" id="menu" aria-label="Main navigation">
-      <a href="#home" data-i="0">Home</a><a href="#about" data-i="1">About</a><a href="#services" data-i="2">Services</a><a href="#work" data-i="3">Work</a><a href="#process" data-i="4">Process</a><a href="#contact" data-i="5">Contact</a>
-      <button class="nav-quote" type="button" data-open-quote>Get a quote <span>↗</span></button>
-    </nav>
-    <ol class="dots" id="dots" aria-label="Section navigation">
-      <li><a href="#home" data-i="0" aria-label="Home"><span>HOME</span></a></li><li><a href="#about" data-i="1" aria-label="About"><span>ABOUT</span></a></li><li><a href="#services" data-i="2" aria-label="Services"><span>SERVICES</span></a></li><li><a href="#work" data-i="3" aria-label="Work"><span>WORK</span></a></li><li><a href="#process" data-i="4" aria-label="Process"><span>PROCESS</span></a></li><li><a href="#contact" data-i="5" aria-label="Contact"><span>CONTACT</span></a></li>
+<!-- HUD: always-on cockpit frame -->
+<div class="hud">
+  <a href="#home" class="logo" data-i="0" aria-label="BISORA Digital Studio Home"><img src="images/bisora-logo.webp" alt="BISORA Digital Studio"></a>
+  <nav class="top" id="menu" aria-label="Main"><a href="#home" data-i="0">Home</a><a href="#about" data-i="1">About</a><a href="#services" data-i="2">Services</a><a href="#work" data-i="3">Work</a><a href="#process" data-i="4">Process</a><a href="#contact" data-i="5">Contact</a><button class="btn m-only" type="button" data-quote>Get a Quote</button></nav>
+  <button class="quote-btn" type="button" data-quote>Get a Quote</button>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <ol class="dots" id="dots"><li><a href="#home" data-i="0" aria-label="Home"><span>HOME</span></a></li><li><a href="#about" data-i="1" aria-label="About"><span>ABOUT</span></a></li><li><a href="#services" data-i="2" aria-label="Services"><span>SERVICES</span></a></li><li><a href="#work" data-i="3" aria-label="Work"><span>WORK</span></a></li><li><a href="#process" data-i="4" aria-label="Process"><span>PROCESS</span></a></li><li><a href="#contact" data-i="5" aria-label="Contact"><span>CONTACT</span></a></li></ol>
+  <div class="read l">DEPTH <b id="depth">000.0</b></div>
+  <div class="read r">SCROLL <b id="pct">000</b>%</div>
+</div>
+
+<main class="stage" id="stage">
+  <section class="slide" id="home"><div class="wrap">
+    <p class="tag">INDEPENDENT DIGITAL CREATIVE STUDIO</p>
+    <h1 class="split">WE CREATE<br>DIGITAL IMPACT.</h1>
+    <p class="lead">We design and develop exceptional digital experiences that help ambitious businesses stand out.</p>
+    <div class="btns"><a class="btn" href="#work" data-i="3">Explore Our Work</a><button class="btn ghost" type="button" data-quote>Start a Project</button></div>
+    <p class="hint">Scroll to fly</p>
+  </div></section>
+
+  <section class="slide" id="about"><div class="wrap">
+    <p class="tag">[ 01 / ABOUT ]</p>
+    <h2>WE TURN IDEAS INTO DIGITAL EXPERIENCES.</h2>
+    <p class="lead">BISORA combines creativity, technology and strategic thinking to build modern digital solutions. We help businesses establish a strong digital presence through innovative design and development.</p>
+    <dl class="stats"><div><dt data-n="100">100%</dt><dd>custom code</dd></div><div><dt data-n="4">4</dt><dd>project stages</dd></div><div><dt data-n="7">7</dt><dd>service areas</dd></div></dl>
+  </div></section>
+
+  <section class="slide" id="services"><div class="wrap">
+    <p class="tag">[ 02 / SERVICES ]</p>
+    <ul class="rows">
+      <li><b>01</b><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M3 8h18"/></svg>WEB DEVELOPMENT</h3><div class="act"><button type="button" class="more" aria-expanded="false">Learn more</button><button type="button" class="req" data-quote="Web Development">Request</button></div><p>Modern, responsive, high-performance websites designed to elevate businesses.</p></li>
+      <li><b>02</b><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>WEB APPLICATIONS</h3><div class="act"><button type="button" class="more" aria-expanded="false">Learn more</button><button type="button" class="req" data-quote="Web Applications">Request</button></div><p>Custom web-based applications and digital platforms built around business needs.</p></li>
+      <li><b>03</b><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/></svg>DIGITAL MENUS</h3><div class="act"><button type="button" class="more" aria-expanded="false">Learn more</button><button type="button" class="req" data-quote="Digital Menus">Request</button></div><p>Interactive QR menus and modern digital ordering experiences for restaurants and businesses.</p></li>
+      <li><b>04</b><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D &AMP; AR EXPERIENCES</h3><div class="act"><button type="button" class="more" aria-expanded="false">Learn more</button><button type="button" class="req" data-quote="3D & AR Experiences">Request</button></div><p>Immersive 3D experiences, interactive visualizations and augmented reality solutions.</p></li>
+      <li><b>05</b><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>BRANDING &AMP; GRAPHIC DESIGN</h3><div class="act"><button type="button" class="more" aria-expanded="false">Learn more</button><button type="button" class="req" data-quote="Branding & Graphic Design">Request</button></div><p>Unique brand identities, visual design systems and creative assets.</p></li>
+      <li><b>06</b><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9l5 3-5 3z"/></svg>PROMOTIONAL VIDEO PRODUCTION</h3><div class="act"><button type="button" class="more" aria-expanded="false">Learn more</button><button type="button" class="req" data-quote="Promotional Video Production">Request</button></div><p>Cinematic promotional videos and visual content for businesses and products.</p></li>
+      <li><b>07</b><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>UI/UX DESIGN</h3><div class="act"><button type="button" class="more" aria-expanded="false">Learn more</button><button type="button" class="req" data-quote="UI/UX Design">Request</button></div><p>Beautiful, intuitive interfaces and user-centered digital experiences.</p></li>
+    </ul>
+  </div></section>
+
+  <section class="slide" id="work"><div class="wrap wide">
+    <p class="tag">[ 03 / SELECTED WORK ]</p>
+    <p class="note">A selection of websites created by BISORA, showcasing our design and development work.</p>
+    <ul class="cards">
+      <li><a href="https://betimh.github.io/elitedigital" target="_blank" rel="noopener noreferrer"><img src="images/elite-preview.jpg" alt="ELITE Digital Menu website preview" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><b>01 / DIGITAL MENU</b><h3>ELITE Digital Menu</h3><p>Digital Menu / QR Experience</p></a></li>
+      <li><a href="https://betimh.github.io/carr/" target="_blank" rel="noopener noreferrer"><img src="images/carr-preview.jpg" alt="CARR website preview" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><b>02 / AUTOMOTIVE</b><h3>CARR</h3><p>Automotive / Web Experience</p></a></li>
+      <li><a href="https://betimh.github.io/betimhasani2" target="_blank" rel="noopener noreferrer"><img src="images/portfolio-preview.jpg" alt="Betim Hasani portfolio website preview" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><b>03 / PORTFOLIO</b><h3>Betim Hasani</h3><p>Personal Portfolio / Web</p></a></li>
+    <li class="soon-row" aria-label="More projects coming soon"><span>Coming Soon</span><span>Coming Soon</span></li>
+    </ul>
+  </div></section>
+
+  <section class="slide" id="process"><div class="wrap wide">
+    <p class="tag">[ 04 / OUR PROCESS ]</p>
+    <ol class="steps">
+      <li><b>01</b><h3>DISCOVER</h3><p>Understanding the business, goals, and vision.</p></li>
+      <li><b>02</b><h3>STRATEGIZE</h3><p>Planning the experience and defining the direction.</p></li>
+      <li><b>03</b><h3>CREATE</h3><p>Designing, developing, and bringing the concept to life.</p></li>
+      <li><b>04</b><h3>LAUNCH</h3><p>Testing, optimizing, and delivering the final product.</p></li>
     </ol>
-    <div class="read l">DEPTH <b id="depth">000.0</b></div><div class="read r">SCROLL <b id="pct">000</b>%</div>
-  </div>
+  </div></section>
 
-  <main class="stage" id="stage">
-    <section class="slide" id="home"><div class="wrap home-wrap">
-      <p class="tag"><i></i> INDEPENDENT DIGITAL CREATIVE STUDIO</p>
-      <h1 class="split">WE CREATE<br>DIGITAL <em>IMPACT.</em></h1>
-      <p class="lead">We design and develop exceptional digital experiences that help ambitious businesses stand out.</p>
-      <div class="btns"><a class="btn" href="#work" data-i="3">Explore our work <span>↗</span></a><button class="btn ghost" type="button" data-open-quote>Start a project <span>↗</span></button></div>
-      <p class="hint"><span>↓</span> SCROLL TO EXPLORE</p>
-    </div><div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core"><img src="images/bisora-logo.webp" alt=""></div><span class="orbit-caption">IDEAS · DESIGN · DIGITAL</span></div></section>
+  <section class="slide" id="contact"><div class="wrap">
+    <p class="tag">[ 05 / CONTACT ]</p>
+    <h2>HAVE AN IDEA?<br>LET'S MAKE IT REAL.</h2>
+    <a class="mail" href="mailto:bisorastudio@gmail.com">bisorastudio@gmail.com</a>
+    <div class="btns"><button class="btn" type="button" data-quote>Get a Quote</button><button class="btn ghost" type="button" data-contact>Send a Message</button></div>
+    <p class="socials"><a href="https://www.instagram.com/bisora.studio" target="_blank" rel="noopener">Instagram @bisora.studio</a><a href="https://www.tiktok.com/@bisora.studio" target="_blank" rel="noopener">TikTok @bisora.studio</a></p>
+    <footer class="foot"><a class="foot-brand" href="#home" data-i="0" aria-label="BISORA Digital Studio Home"><img src="images/bisora-logo.webp" alt="BISORA Digital Studio"></a><strong>BISORA DIGITAL STUDIO</strong><span>Building the digital future.</span>
+      <nav aria-label="Footer"><a href="#home" data-i="0">Home</a><a href="#about" data-i="1">About</a><a href="#services" data-i="2">Services</a><a href="#work" data-i="3">Work</a><a href="#process" data-i="4">Process</a><a href="#contact" data-i="5">Contact</a><a href="mailto:bisorastudio@gmail.com">bisorastudio@gmail.com</a><a href="https://www.instagram.com/bisora.studio" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@bisora.studio" target="_blank" rel="noopener">TikTok</a></nav>
+      <small>&copy; <span id="year"></span> BISORA Digital Studio</small></footer>
+  </div></section>
+</main>
+<div class="spacer" id="spacer"></div>
 
-    <section class="slide" id="about"><div class="wrap about-wrap">
-      <p class="tag">[ 01 / ABOUT ]</p><h2>WE TURN IDEAS INTO<br><em>DIGITAL EXPERIENCES.</em></h2>
-      <p class="lead">BISORA combines creativity, technology and strategic thinking to build modern digital solutions. From the first idea to the final launch, every detail has a purpose.</p>
-      <dl class="stats"><div><dt data-n="100">100<span>%</span></dt><dd>Custom-built experiences</dd></div><div><dt data-n="4">4</dt><dd>Project stages</dd></div><div><dt data-n="7">7</dt><dd>Service areas</dd></div></dl>
-    </div></section>
-
-    <section class="slide" id="services"><div class="wrap wide">
-      <p class="tag">[ 02 / WHAT WE DO ]</p><div class="section-heading"><h2>BUILT FOR WHAT'S <em>NEXT.</em></h2><p>One creative partner. Everything your digital presence needs.</p></div>
-      <ul class="rows">
-        <li><b>01</b><h3>WEB DEVELOPMENT</h3><p>Modern, responsive, high-performance websites designed to elevate your business.</p><button class="service-quote" data-service="Web Development" type="button">Request this service ↗</button></li>
-        <li><b>02</b><h3>WEB APPLICATIONS</h3><p>Custom web-based applications and digital platforms built around your workflow.</p><button class="service-quote" data-service="Web Applications" type="button">Request this service ↗</button></li>
-        <li><b>03</b><h3>DIGITAL MENUS</h3><p>Interactive QR menus and modern digital ordering experiences for restaurants.</p><button class="service-quote" data-service="Digital Menus" type="button">Request this service ↗</button></li>
-        <li><b>04</b><h3>3D &amp; AR EXPERIENCES</h3><p>Immersive 3D visuals, interactive product experiences and augmented reality.</p><button class="service-quote" data-service="3D & AR Experiences" type="button">Request this service ↗</button></li>
-        <li><b>05</b><h3>BRANDING &amp; GRAPHIC DESIGN</h3><p>Distinctive identities, visual systems and creative assets for your brand.</p><button class="service-quote" data-service="Branding & Graphic Design" type="button">Request this service ↗</button></li>
-        <li><b>06</b><h3>PROMOTIONAL VIDEO</h3><p>Cinematic promotional content that gives your business a stronger presence.</p><button class="service-quote" data-service="Promotional Video Production" type="button">Request this service ↗</button></li>
-        <li><b>07</b><h3>UI/UX DESIGN</h3><p>Clear, intuitive interfaces shaped around the people who use them.</p><button class="service-quote" data-service="UI/UX Design" type="button">Request this service ↗</button></li>
-      </ul>
-    </div></section>
-
-    <section class="slide" id="work"><div class="wrap wide">
-      <p class="tag">[ 03 / SELECTED WORK ]</p><div class="section-heading"><h2>MADE TO <em>STAND OUT.</em></h2><p>A selection of websites created by BISORA.</p></div>
-      <ul class="cards">
-        <li><a href="https://betimh.github.io/elitedigital" target="_blank" rel="noopener"><div class="card-image"><img src="images/elite-showcase.png" alt="ELITE Digital Menu project showcase" loading="lazy"><span>OPEN PROJECT ↗</span></div><div class="card-meta"><b>01 / DIGITAL MENU</b><h3>ELITE Digital Menu</h3><p>Interactive menu experience · Web</p></div></a></li>
-        <li><a href="https://betimh.github.io/carr/" target="_blank" rel="noopener"><div class="card-image"><img src="images/carr-preview.jpg" alt="CARR automotive website visual preview" loading="lazy"><span>OPEN PROJECT ↗</span></div><div class="card-meta"><b>02 / AUTOMOTIVE</b><h3>CARR</h3><p>Automotive website · Web</p></div></a></li>
-        <li><a href="https://betimh.github.io/betimhasani2" target="_blank" rel="noopener"><div class="card-image"><img src="images/portfolio-preview.jpg" alt="Betim Hasani portfolio visual preview" loading="lazy"><span>OPEN PROJECT ↗</span></div><div class="card-meta"><b>03 / PERSONAL PORTFOLIO</b><h3>Betim Hasani</h3><p>Personal portfolio · Web</p></div></a></li>
-      </ul>
-      <p class="work-footnote">Selected work by BISORA. Project preview visuals are supplied showcase artwork; open each project to view the live website.</p>
-    </div></section>
-
-    <section class="slide" id="process"><div class="wrap wide">
-      <p class="tag">[ 04 / OUR PROCESS ]</p><div class="section-heading"><h2>FROM FIRST THOUGHT<br>TO <em>FINAL FORM.</em></h2><p>A clear process keeps every project focused.</p></div>
-      <ol class="steps"><li><b>01</b><h3>DISCOVER</h3><p>Understanding your business, goals and vision.</p></li><li><b>02</b><h3>STRATEGIZE</h3><p>Planning the experience and defining the direction.</p></li><li><b>03</b><h3>CREATE</h3><p>Designing, developing and bringing the concept to life.</p></li><li><b>04</b><h3>LAUNCH</h3><p>Testing, optimizing and delivering the final product.</p></li></ol>
-    </div></section>
-
-    <section class="slide" id="contact"><div class="wrap contact-wrap">
-      <p class="tag">[ 05 / LET'S TALK ]</p><h2>HAVE AN IDEA?<br>LET'S MAKE IT <em>REAL.</em></h2>
-      <p class="lead">Tell us what you're imagining. We'll help you turn it into something real.</p>
-      <div class="btns"><button class="btn" type="button" data-open-quote>Request a project quote <span>↗</span></button><a class="btn ghost" href="mailto:bisorastudio@gmail.com">Email BISORA</a></div>
-      <div class="contact-links"><a href="mailto:bisorastudio@gmail.com">bisorastudio@gmail.com</a><a href="https://instagram.com/bisora.studio" target="_blank" rel="noopener">Instagram ↗</a><a href="https://tiktok.com/@bisora.studio" target="_blank" rel="noopener">TikTok ↗</a></div>
-      <footer class="foot"><div class="foot-brand"><img src="images/bisora-logo.webp" alt="BISORA Digital Studio logo"><span>BISORA<small>DIGITAL STUDIO</small></span></div><p>Building the digital future.</p><nav><a href="#home" data-i="0">Home</a><a href="#about" data-i="1">About</a><a href="#services" data-i="2">Services</a><a href="#work" data-i="3">Work</a><a href="#process" data-i="4">Process</a><a href="#contact" data-i="5">Contact</a></nav><div class="foot-social"><a href="https://instagram.com/bisora.studio" target="_blank" rel="noopener">Instagram ↗</a><a href="https://tiktok.com/@bisora.studio" target="_blank" rel="noopener">TikTok ↗</a></div><small class="copyright">© <span id="year"></span> BISORA Digital Studio. All rights reserved.</small></footer>
-    </div></section>
-  </main>
-  <div class="spacer" id="spacer"></div>
-
-  <div class="quote-modal" id="quoteModal" aria-hidden="true">
-    <div class="quote-backdrop" data-close-quote></div>
-    <section class="quote-panel" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
-      <button class="quote-close" type="button" data-close-quote aria-label="Close form">×</button>
-      <p class="tag">BISORA / PROJECT INQUIRY</p><h2 id="quoteTitle">LET'S BUILD<br><em>SOMETHING GREAT.</em></h2>
-      <p class="form-intro">Share a few details and we'll get back to you with the next steps. No payment is taken through this form.</p>
-      <form id="quoteForm">
-        <div class="form-grid">
-          <label>Full name *<input name="name" autocomplete="name" required placeholder="Your name"></label>
-          <label>Email address *<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-          <label>Company <span>(optional)</span><input name="company" autocomplete="organization" placeholder="Company name"></label>
-          <label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" placeholder="+389 ..."></label>
-          <label class="full">What do you need? *<select name="service" id="serviceSelect" required><option value="">Choose a service</option><option>Web Development</option><option>Web Applications</option><option>Digital Menus</option><option>3D & AR Experiences</option><option>Branding & Graphic Design</option><option>Promotional Video Production</option><option>UI/UX Design</option><option>Multiple services / Not sure</option></select></label>
-          <label>Estimated budget<select name="budget"><option value="Not sure yet">Not sure yet</option><option>Under €100</option><option>€100–€300</option><option>€300–€500</option><option>€500–€1,000</option><option>€1,000–€2,500</option><option>€2,500+</option></select></label>
-          <label>Ideal timeline<select name="timeline"><option>Flexible</option><option>ASAP</option><option>1–2 weeks</option><option>2–4 weeks</option><option>1–2 months</option></select></label>
-          <label class="full">Tell us about your project *<textarea name="message" rows="4" required placeholder="What are you looking to create? What should it achieve?"></textarea></label>
-          <label class="full check-label"><input type="checkbox" name="consent" value="Agreed" required><span>I agree that BISORA may contact me about this project request.</span></label>
-        </div>
-        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="hidden" name="_subject" value="New BISORA project inquiry">
-        <button class="btn submit-btn" type="submit"><span class="submit-label">Send project request</span><span class="submit-arrow">↗</span></button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        <p class="form-privacy">Your details are used only to respond to this inquiry.</p>
-      </form>
-    </section>
-  </div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/three-scene.js"></script><script src="js/animations.js"></script><script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/three-scene.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script src="js/quote.js"></script>
 </body>
 </html>
